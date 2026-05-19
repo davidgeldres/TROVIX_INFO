@@ -8,18 +8,21 @@ const jassDataStatic = [
   { id: 4, name: 'Santa Rosa', status: 'online', health: 99 },
 ];
 
-export default function LiveMonitor({ isHero = false }) {
-  const online = jassDataStatic.filter(j => j.status === 'online').length;
+export default function LiveMonitor({ isHero = false, jassData = null, largeMode = false }) {
+  const data = jassData || jassDataStatic;
+  const online = data.filter(j => j.status === 'online').length;
+  const alerts = data.filter(j => j.status !== 'online').length;
+  const health = data.length > 0 ? Math.round(data.reduce((a, b) => a + (b.health || 0), 0) / data.length) : 0;
   const statusColor = { online: '#10b981', maintenance: '#f59e0b', error: '#ef4444' };
 
   return (
-    <div className={`live-monitor-preview ${isHero ? 'hero-mode' : ''}`}>
+    <div className={`live-monitor-preview ${isHero ? 'hero-mode' : ''} ${largeMode ? 'large-mode' : ''}`}>
       {/* Mini KPI Row */}
       <div className="mini-kpis">
         {[
           { label: 'En Línea', val: online, color: '#10b981' },
-          { label: 'Salud Red', val: '92%', color: '#8b5cf6' },
-          { label: 'Alertas', val: '0', color: '#ef4444' },
+          { label: 'Salud Red', val: `${health}%`, color: '#8b5cf6' },
+          { label: 'Alertas', val: alerts, color: '#ef4444' },
         ].map(k => (
           <div key={k.label} className="mini-kpi-card">
             <span className="mini-label">{k.label}</span>
@@ -31,7 +34,7 @@ export default function LiveMonitor({ isHero = false }) {
       {/* Main Graph Area */}
       <div className="monitor-graph-wrap">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-          <span style={{ fontSize: '0.65rem', fontWeight: '800', color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Flujo de Transmisión (RTC)</span>
+          <span style={{ fontSize: '0.65rem', fontWeight: '800', color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Panel Consolidado - Datos en Tiempo Real</span>
           <div className="pulsing-live-tag">
             <span className="live-dot"></span> EN VIVO
           </div>
@@ -192,6 +195,19 @@ export default function LiveMonitor({ isHero = false }) {
         @keyframes draw-graph {
           to { stroke-dashoffset: 0; }
         }
+        .large-mode .mini-kpi-card { padding: 1.25rem; gap: 6px; border-radius: 14px; }
+        .large-mode .mini-label { font-size: 0.75rem; letter-spacing: 0.05em; }
+        .large-mode .mini-val { font-size: 1.6rem; }
+        .large-mode .monitor-graph-wrap { padding: 1.5rem; border-radius: 14px; }
+        .large-mode svg { height: 110px !important; margin: 0.5rem 0; }
+        .large-mode .mini-params-grid { gap: 1rem; margin-top: 1.25rem; }
+        .large-mode .mini-param { padding: 1rem 1.25rem; gap: 6px; border-radius: 12px; }
+        .large-mode .param-icon-row { font-size: 0.75rem; gap: 6px; }
+        .large-mode .param-icon-row svg { width: 14px; height: 14px; }
+        .large-mode .param-val-row { font-size: 1.1rem; gap: 4px; }
+        .large-mode .param-val-row small { font-size: 0.85rem; }
+        .large-mode .param-status { font-size: 0.7rem; padding: 4px 10px; border-radius: 6px; }
+        .large-mode .pulsing-live-tag { font-size: 0.7rem; padding: 4px 10px; }
       `}} />
     </div>
   );

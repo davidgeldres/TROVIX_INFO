@@ -2559,7 +2559,7 @@ h6 {
   width: 100vw;
   background-color: #f8fafc;
   font-family: 'Inter', -apple-system, sans-serif;
-  color: #1e293b;
+  color: #0f172a;
   overflow: hidden;
 }
 
@@ -2641,7 +2641,7 @@ h6 {
 .group-label {
   font-size: 0.7rem;
   font-weight: 800;
-  color: #94a3b8;
+  color: #475569;
   padding: 0 1rem 0.75rem;
   display: block;
   letter-spacing: 0.08em;
@@ -2672,13 +2672,15 @@ h6 {
 }
 
 .db-nav-item:hover {
-  background: #f8fafc;
-  color: #1e293b;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
 .db-nav-item.active {
   background: #eff6ff;
-  color: #2563eb;
+  color: #3b82f6;
+  border: 1px solid #bfdbfe;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.05);
 }
 
 .db-nav-badge {
@@ -2694,12 +2696,14 @@ h6 {
 /* User Card */
 .os-user-card {
   margin-top: auto;
-  background: #f1f5f9;
+  background: white;
   padding: 0.75rem 1rem;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
 }
 
 .os-user-info {
@@ -2711,15 +2715,14 @@ h6 {
 .os-user-avatar {
   width: 34px;
   height: 34px;
-  background: white;
+  background: #f1f5f9;
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
   font-weight: 800;
-  color: #1e293b;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  color: #475569;
 }
 
 .os-user-details {
@@ -2749,9 +2752,8 @@ h6 {
 }
 
 .os-logout-small:hover {
-  background: white;
+  background: #fee2e2;
   color: #ef4444;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
 }
 
 /* --- MAIN CONTENT & TOPBAR --- */
